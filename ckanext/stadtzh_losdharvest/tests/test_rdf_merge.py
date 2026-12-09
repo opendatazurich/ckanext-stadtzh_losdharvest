@@ -179,9 +179,7 @@ def empty_catalog(monkeypatch):
 @pytest.mark.usefixtures("with_plugins", "clean_db", "clean_index")
 @pytest.mark.ckan_config("ckanext.dcat.rdf.profiles", PROFILE)
 @pytest.mark.parametrize("serialization", ["anonymous", "explicit"])
-def test_persisted_resource_associations(
-    monkeypatch, empty_catalog, serialization
-):
+def test_persisted_resource_associations(monkeypatch, empty_catalog, serialization):
     apply, show = empty_catalog
     mock_independent_documents(monkeypatch, serialization)
     apply()
