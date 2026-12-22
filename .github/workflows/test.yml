@@ -19,7 +19,7 @@ jobs:
     needs: lint
     strategy:
       matrix:
-        ckan-version: ["2.11"]
+        ckan-version: ["2.12"]
       fail-fast: false
 
     name: CKAN ${{ matrix.ckan-version }}
@@ -61,13 +61,11 @@ jobs:
           pip install -e git+https://github.com/opendatazurich/ckanext-stadtzh-theme.git#egg=ckanext-stadtzh-theme && \
           pip install -r https://raw.githubusercontent.com/opendatazurich/ckanext-stadtzh-theme/main/pip-requirements.txt && \
           pip install -e git+https://github.com/opendatazurich/ckanext-stadtzh-harvest.git#egg=ckanext-stadtzh-harvest && \
-          pip install -r https://raw.githubusercontent.com/opendatazurich/ckanext-stadtzh-harvest/main/requirements.txt
-          pip install -r https://raw.githubusercontent.com/ckan/ckanext-harvest/master/requirements.txt && \
-          pip install -e git+https://github.com/ckan/ckanext-xloader.git#egg=ckanext-xloader && \
-          pip install -e git+https://github.com/ckan/ckanext-harvest.git#egg=ckanext-harvest && \
-          pip install -r https://raw.githubusercontent.com/ckan/ckanext-harvest/master/requirements.txt && \
-          pip install -e git+https://github.com/ckan/ckanext-dcat.git#egg=ckanext-dcat && \
-          pip install -r https://raw.githubusercontent.com/ckan/ckanext-dcat/master/requirements.txt
+          pip install -r https://raw.githubusercontent.com/opendatazurich/ckanext-stadtzh-harvest/main/requirements.txt && \
+          pip install -e git+https://github.com/ckan/ckanext-xloader.git@2.7.0#egg=ckanext-xloader && \
+          pip install -e git+https://github.com/ckan/ckanext-harvest.git@v1.6.3#egg=ckanext-harvest && \
+          pip install -e git+https://github.com/ckan/ckanext-dcat.git@v2.4.6#egg=ckanext-dcat && \
+          pip install -r https://raw.githubusercontent.com/ckan/ckanext-dcat/v2.4.6/requirements.txt
       - name: Adjust test.ini
         run: |
           # Replace default path to CKAN core config file with the one on the container
